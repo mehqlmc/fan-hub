@@ -1,132 +1,140 @@
 import { Search, Grid, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import fanImage1 from "@assets/ChatGPT Image Aug 2, 2025, 12_44_26 PM_1754120544566.png";
+import fanImage2 from "@assets/imagssssssses_1754120522786.jpg";
+import fanImage3 from "@assets/pedofan_1754120522787.jpg";
+import fanImage4 from "@assets/ushaaaaaajpg_1754120522787.jpg";
+import fanImage5 from "@assets/ddddd_1754120522788.jpg";
+import fanImage6 from "@assets/imagssses_1754120522788.jpg";
+import fanImage7 from "@assets/imagses_1754120522789.jpg";
+import fanImage8 from "@assets/images_1754120522789.jpg";
 
 const galleryItems = [
   {
     id: 1,
-    title: "Abstract Expressions",
-    category: "Modern Art",
-    image: "https://images.unsplash.com/photo-1541961017774-22349e4a1262?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
-    alt: "Abstract modern art with vibrant colors"
+    title: "THE 𝐁𝐄𝐀𝐂𝐇 FAN",
+    category: "BEECHING ART",
+    image: fanImage1,
+    alt: "The Beach Fan"
   },
   {
     id: 2,
-    title: "Portrait Series",
-    category: "Photography",
-    image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
-    alt: "Contemporary portrait photography"
+    title: "GOLDEN BREEZE",
+    category: "PREMIUM COLLECTION",
+    image: fanImage2,
+    alt: "Golden ceiling fan"
   },
   {
     id: 3,
-    title: "Sculptural Forms",
-    category: "Sculpture",
-    image: "https://images.unsplash.com/photo-1578662015628-f296d96afe4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
-    alt: "Minimalist sculpture in gallery setting"
+    title: "CLASSIC WHITE",
+    category: "ESSENTIALS",
+    image: fanImage3,
+    alt: "White ceiling fan"
   },
   {
     id: 4,
-    title: "Digital Dreams",
-    category: "Digital Art",
-    image: "https://images.unsplash.com/photo-1549490349-8643362247b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
-    alt: "Digital art with geometric patterns"
+    title: "USHA ELEGANCE",
+    category: "SIGNATURE SERIES",
+    image: fanImage4,
+    alt: "Usha ceiling fan"
   },
   {
     id: 5,
-    title: "Mountain Vistas",
-    category: "Landscape",
-    image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
-    alt: "Beautiful mountain landscape photography"
+    title: "DARK KNIGHT",
+    category: "MODERN COLLECTION",
+    image: fanImage5,
+    alt: "Dark ceiling fan"
   },
   {
     id: 6,
-    title: "Urban Canvas",
-    category: "Street Art",
-    image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
-    alt: "Vibrant street art mural"
+    title: "INDUSTRIAL CHARM",
+    category: "VINTAGE SERIES",
+    image: fanImage6,
+    alt: "Industrial style fan"
   },
   {
     id: 7,
-    title: "Classical Beauty",
-    category: "Fine Art",
-    image: "https://images.unsplash.com/photo-1578662015628-f296d96afe4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
-    alt: "Classical painting with rich colors"
+    title: "WOOD FINISH",
+    category: "NATURAL COLLECTION",
+    image: fanImage7,
+    alt: "Wooden blade ceiling fan"
   },
   {
     id: 8,
-    title: "Mixed Media",
-    category: "Contemporary",
-    image: "https://images.unsplash.com/photo-1549490349-8643362247b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
-    alt: "Contemporary mixed media artwork"
+    title: "WALL MOUNTED",
+    category: "SPACE SAVER",
+    image: fanImage8,
+    alt: "Wall mounted fan"
   },
   {
     id: 9,
-    title: "Modern Lines",
-    category: "Architecture",
-    image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
-    alt: "Modern architectural photography"
+    title: "GOLDEN BREEZE",
+    category: "PREMIUM COLLECTION",
+    image: fanImage2,
+    alt: "Golden ceiling fan"
   },
   {
     id: 10,
-    title: "Style Stories",
-    category: "Fashion",
-    image: "https://images.unsplash.com/photo-1541961017774-22349e4a1262?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
-    alt: "Artistic fashion photography"
+    title: "CLASSIC WHITE",
+    category: "ESSENTIALS",
+    image: fanImage3,
+    alt: "White ceiling fan"
   },
   {
     id: 11,
-    title: "Installation Art",
-    category: "Conceptual",
-    image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
-    alt: "Modern art installation"
+    title: "USHA ELEGANCE",
+    category: "SIGNATURE SERIES",
+    image: fanImage4,
+    alt: "Usha ceiling fan"
   },
   {
     id: 12,
-    title: "Micro Worlds",
-    category: "Macro",
-    image: "https://images.unsplash.com/photo-1578662015628-f296d96afe4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
-    alt: "Intricate macro photography"
+    title: "DARK KNIGHT",
+    category: "MODERN COLLECTION",
+    image: fanImage5,
+    alt: "Dark ceiling fan"
   },
   {
     id: 13,
-    title: "Ocean Depths",
-    category: "Nature",
-    image: "https://images.unsplash.com/photo-1549490349-8643362247b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
-    alt: "Underwater photography"
+    title: "INDUSTRIAL CHARM",
+    category: "VINTAGE SERIES",
+    image: fanImage6,
+    alt: "Industrial style fan"
   },
   {
     id: 14,
-    title: "City Lights",
-    category: "Urban",
-    image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
-    alt: "Night cityscape photography"
+    title: "WOOD FINISH",
+    category: "NATURAL COLLECTION",
+    image: fanImage7,
+    alt: "Wooden blade ceiling fan"
   },
   {
     id: 15,
-    title: "Botanical Studies",
-    category: "Nature",
-    image: "https://images.unsplash.com/photo-1541961017774-22349e4a1262?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
-    alt: "Detailed botanical photography"
+    title: "WALL MOUNTED",
+    category: "SPACE SAVER",
+    image: fanImage8,
+    alt: "Wall mounted fan"
   },
   {
     id: 16,
-    title: "Color Theory",
-    category: "Abstract",
-    image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
-    alt: "Abstract color composition"
+    title: "THE 𝐁𝐄𝐀𝐂𝐇 FAN",
+    category: "BEECHING ART",
+    image: fanImage1,
+    alt: "The Beach Fan"
   },
   {
     id: 17,
-    title: "Texture Play",
-    category: "Material",
-    image: "https://images.unsplash.com/photo-1578662015628-f296d96afe4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
-    alt: "Textural art study"
+    title: "GOLDEN BREEZE",
+    category: "PREMIUM COLLECTION",
+    image: fanImage2,
+    alt: "Golden ceiling fan"
   },
   {
     id: 18,
-    title: "Light Studies",
-    category: "Photography",
-    image: "https://images.unsplash.com/photo-1549490349-8643362247b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
-    alt: "Creative lighting photography"
+    title: "CLASSIC WHITE",
+    category: "ESSENTIALS",
+    image: fanImage3,
+    alt: "White ceiling fan"
   }
 ];
 
@@ -175,8 +183,8 @@ export default function Gallery() {
       {/* Gallery Content */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">Featured Content</h2>
-          <p className="text-gray-600">Discover amazing art and photography from our creators</p>
+          <h2 className="text-2xl font-bold text-gray-900 mb-2">Hottest Fans</h2>
+          <p className="text-gray-600">Satisfy your never ending 𝗙𝗔𝗡tasies....</p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
