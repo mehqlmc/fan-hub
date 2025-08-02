@@ -19,99 +19,99 @@ const galleryItems = [
   },
   {
     id: 2,
-    title: "GOLDEN BREEZE",
+    title: "TANNED DIVA",
     category: "PREMIUM COLLECTION",
     image: fanImage2,
     alt: "Golden ceiling fan"
   },
   {
     id: 3,
-    title: "CLASSIC WHITE",
-    category: "ESSENTIALS",
+    title: "𝗣𝗘𝗗𝗢FAN",
+    category: "WARRANTY UPTO 18 YEARS",
     image: fanImage3,
     alt: "White ceiling fan"
   },
   {
     id: 4,
-    title: "USHA ELEGANCE",
+    title: "THEKUMOOTIL USHA",
     category: "SIGNATURE SERIES",
     image: fanImage4,
     alt: "Usha ceiling fan"
   },
   {
     id: 5,
-    title: "DARK KNIGHT",
-    category: "MODERN COLLECTION",
+    title: "karipoor SOFIA",
+    category: "Biggest RUNWAY Any plane Has Seen",
     image: fanImage5,
     alt: "Dark ceiling fan"
   },
   {
     id: 6,
-    title: "INDUSTRIAL CHARM",
-    category: "VINTAGE SERIES",
+    title: "DOWN TOWN",
+    category: "EXTRA CHROMOSOME FOR SMOOTH ROTATION",
     image: fanImage6,
     alt: "Industrial style fan"
   },
   {
     id: 7,
     title: "WOOD FINISH",
-    category: "NATURAL COLLECTION",
+    category: "Furnished by the 𝗛𝗔𝗥𝗗𝗘𝗦𝗧 wood OUT THERE!!!",
     image: fanImage7,
     alt: "Wooden blade ceiling fan"
   },
   {
     id: 8,
-    title: "WALL MOUNTED",
-    category: "SPACE SAVER",
+    title: "DARK KNIGHT",
+    category: "EXTRA 𝗣𝗥𝗢𝗧𝗘𝗖𝗧𝗜𝗢𝗡",
     image: fanImage8,
     alt: "Wall mounted fan"
   },
   {
     id: 9,
-    title: "GOLDEN BREEZE",
+    title: "TANNED DIVA",
     category: "PREMIUM COLLECTION",
     image: fanImage2,
     alt: "Golden ceiling fan"
   },
   {
     id: 10,
-    title: "CLASSIC WHITE",
-    category: "ESSENTIALS",
+    title: "𝗣𝗘𝗗𝗢FAN",
+    category: "WARRANTY UPTO 18 YEARS",
     image: fanImage3,
     alt: "White ceiling fan"
   },
   {
     id: 11,
-    title: "USHA ELEGANCE",
+    title: "THEKUMOOTIL USHA",
     category: "SIGNATURE SERIES",
     image: fanImage4,
     alt: "Usha ceiling fan"
   },
   {
     id: 12,
-    title: "DARK KNIGHT",
-    category: "MODERN COLLECTION",
+    title: "karipoor SOFIA",
+    category: "Biggest RUNWAY Any plane Has Seen",
     image: fanImage5,
     alt: "Dark ceiling fan"
   },
   {
     id: 13,
-    title: "INDUSTRIAL CHARM",
-    category: "VINTAGE SERIES",
+    title: "DOWN TOWN",
+    category: "EXTRA CHROMOSOME FOR SMOOTH ROTATION",
     image: fanImage6,
     alt: "Industrial style fan"
   },
   {
     id: 14,
     title: "WOOD FINISH",
-    category: "NATURAL COLLECTION",
+    category: "Furnished by the 𝗛𝗔𝗥𝗗𝗘𝗦𝗧 wood OUT THERE!!!",
     image: fanImage7,
     alt: "Wooden blade ceiling fan"
   },
   {
     id: 15,
-    title: "WALL MOUNTED",
-    category: "SPACE SAVER",
+    title: "DARK KNIGHT",
+    category: "EXTRA 𝗣𝗥𝗢𝗧𝗘𝗖𝗧𝗜𝗢𝗡",
     image: fanImage8,
     alt: "Wall mounted fan"
   },
@@ -124,15 +124,15 @@ const galleryItems = [
   },
   {
     id: 17,
-    title: "GOLDEN BREEZE",
+    title: "TANNED DIVA",
     category: "PREMIUM COLLECTION",
     image: fanImage2,
     alt: "Golden ceiling fan"
   },
   {
     id: 18,
-    title: "CLASSIC WHITE",
-    category: "ESSENTIALS",
+    title: "𝗣𝗘𝗗𝗢FAN",
+    category: "WARRANTY UPTO 18 YEARS",
     image: fanImage3,
     alt: "White ceiling fan"
   }
