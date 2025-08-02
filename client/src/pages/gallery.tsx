@@ -224,7 +224,7 @@ export default function Gallery() {
               <div className="p-4">
                 <h3 className="font-semibold text-gray-900 text-sm">{item.title}</h3>
                 <p className="text-gray-600 text-xs mt-1">{item.category}</p>
-                <p className="text-blue-600 font-bold text-lg mt-2">{item.price}</p>
+                <p className="text-blue-600 font-bold text-lg mt-2 bg-blue-50 px-3 py-1 rounded-lg inline-block">{item.price}</p>
               </div>
             </div>
           ))}
