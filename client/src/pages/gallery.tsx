@@ -8,6 +8,7 @@ import fanImage5 from "@assets/ddddd_1754120522788.jpg";
 import fanImage6 from "@assets/imagssses_1754120522788.jpg";
 import fanImage7 from "@assets/imagses_1754120522789.jpg";
 import fanImage8 from "@assets/images_1754120522789.jpg";
+import slayFan from "@assets/ChatGPT Image Aug 2, 2025, 02_49_09 PM_1754126367956.png";
 
 const galleryItems = [
   {
@@ -20,11 +21,11 @@ const galleryItems = [
   },
   {
     id: 2,
-    title: "TANNED DIVA",
-    category: "PREMIUM COLLECTION",
-    price: "$96",
-    image: fanImage2,
-    alt: "Golden ceiling fan"
+    title: "THE 𝑺𝑳𝑨𝒀 FAN 💅",
+    category: "For THE QUEENS out there ✨",
+    price: "$77",
+    image: slayFan,
+    alt: "Rainbow gradient ceiling fan"
   },
   {
     id: 3,
@@ -140,11 +141,11 @@ const galleryItems = [
   },
   {
     id: 17,
-    title: "TANNED DIVA",
-    category: "PREMIUM COLLECTION",
-    price: "$96",
-    image: fanImage2,
-    alt: "Golden ceiling fan"
+    title: "THE 𝑺𝑳𝑨𝒀 FAN 💅",
+    category: "For THE QUEENS out there ✨",
+    price: "$77",
+    image: slayFan,
+    alt: "Rainbow gradient ceiling fan"
   },
   {
     id: 18,
