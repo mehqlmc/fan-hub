@@ -2,12 +2,12 @@ import { useState } from "react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { CheckCircle, Check } from "lucide-react";
-import image1 from "@assets/Screenshot_20250802aaa_125254_Gallery_1754119591693.jpg";
-import image2 from "@assets/IMbbbbG-20250802-WA0014_1754119591693.jpg";
-import image3 from "@assets/IMG-20250802-WA0bbb015_1754119591694.jpg";
-import image4 from "@assets/IMG-202508ffffd02-WA0017_1754119591694.jpg";
-import image5 from "@assets/IMG-20250802fff-WA0019_1754119591695.jpg";
-import image6 from "@assets/IMG-2025080fff2-WA0023_1754119591695.jpg";
+import image1 from "@assets/IMG-2025080fff2-WA0023_1754120220680.jpg";
+import image2 from "@assets/IMG-20250802-WA0bbb015_1754120220700.jpg";
+import image3 from "@assets/Screenshot_20250802aaa_125254_Gallery_1754120220700.jpg";
+import image4 from "@assets/IMbbbbG-20250802-WA0014_1754120220701.jpg";
+import image5 from "@assets/IMG-202508ffffd02-WA0017_1754120220702.jpg";
+import image6 from "@assets/IMG-20250802fff-WA0019_1754120220702.jpg";
 
 const verificationImages = [
   { id: 1, src: image1, alt: "Image 1" },
@@ -115,11 +115,11 @@ export default function Verification() {
                   }`}
                   onClick={() => handleImageClick(image.id)}
                 >
-                  <div className="aspect-square rounded-lg overflow-hidden bg-gray-100">
+                  <div className="aspect-square rounded-lg overflow-hidden bg-gray-100 flex items-center justify-center">
                     <img
                       src={image.src}
                       alt={image.alt}
-                      className="w-full h-full object-cover"
+                      className="max-w-full max-h-full object-contain"
                     />
                   </div>
                   {selectedImages.includes(image.id) && (
