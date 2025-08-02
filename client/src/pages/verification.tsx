@@ -102,29 +102,29 @@ export default function Verification() {
         </div>
         
         <div className="bg-white rounded-2xl shadow-lg p-8">
-          {/* 16:9 aspect ratio container for 2x3 grid */}
-          <div className="w-full aspect-video bg-gray-100 rounded-xl p-4">
-            <div className="grid grid-cols-3 grid-rows-2 gap-4 h-full">
+          {/* Blue container for 2x3 grid */}
+          <div className="w-full bg-blue-50 border-2 border-blue-200 rounded-xl p-8">
+            <div className="grid grid-cols-3 grid-rows-2 gap-8 max-w-4xl mx-auto">
               {verificationImages.map((image) => (
                 <div
                   key={image.id}
-                  className={`relative aspect-square cursor-pointer rounded-lg overflow-hidden transition-all duration-200 ${
+                  className={`relative bg-white p-3 rounded-xl shadow-md cursor-pointer transition-all duration-200 ${
                     selectedImages.includes(image.id)
-                      ? 'ring-4 ring-blue-500 scale-95'
-                      : 'hover:scale-105 hover:shadow-lg'
+                      ? 'ring-4 ring-blue-500 shadow-xl transform scale-105'
+                      : 'hover:shadow-lg hover:transform hover:scale-102'
                   }`}
                   onClick={() => handleImageClick(image.id)}
                 >
-                  <img
-                    src={image.src}
-                    alt={image.alt}
-                    className="w-full h-full object-cover"
-                  />
+                  <div className="aspect-square rounded-lg overflow-hidden bg-gray-100">
+                    <img
+                      src={image.src}
+                      alt={image.alt}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
                   {selectedImages.includes(image.id) && (
-                    <div className="absolute inset-0 bg-blue-500 bg-opacity-30 flex items-center justify-center">
-                      <div className="bg-blue-500 rounded-full p-2">
-                        <Check className="h-6 w-6 text-white" />
-                      </div>
+                    <div className="absolute -top-2 -right-2 bg-blue-500 rounded-full p-2 shadow-lg">
+                      <Check className="h-4 w-4 text-white" />
                     </div>
                   )}
                 </div>
