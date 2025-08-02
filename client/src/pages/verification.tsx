@@ -8,6 +8,9 @@ import image3 from "@assets/Screenshot_20250802aaa_125254_Gallery_1754120220700.
 import image4 from "@assets/IMbbbbG-20250802-WA0014_1754120220701.jpg";
 import image5 from "@assets/IMG-202508ffffd02-WA0017_1754120220702.jpg";
 import image6 from "@assets/IMG-20250802fff-WA0019_1754120220702.jpg";
+import image7 from "@assets/20250313_021325_1754127204273.jpg";
+import image8 from "@assets/IMG-20250802-WA0026_1754127204273.jpg";
+import image9 from "@assets/IMG-20250802-WA0027_1754127204274.jpg";
 
 const verificationImages = [
   { id: 1, src: image1, alt: "Image 1" },
@@ -16,6 +19,9 @@ const verificationImages = [
   { id: 4, src: image4, alt: "Image 4" },
   { id: 5, src: image5, alt: "Image 5" },
   { id: 6, src: image6, alt: "Image 6" },
+  { id: 7, src: image7, alt: "Image 7" },
+  { id: 8, src: image8, alt: "Image 8" },
+  { id: 9, src: image9, alt: "Image 9" },
 ];
 
 export default function Verification() {
@@ -102,9 +108,9 @@ export default function Verification() {
         </div>
         
         <div className="bg-white rounded-2xl shadow-lg p-8">
-          {/* Blue container for 2x3 grid */}
+          {/* Blue container for 3x3 grid */}
           <div className="w-full bg-blue-50 border-2 border-blue-200 rounded-xl p-8">
-            <div className="grid grid-cols-3 grid-rows-2 gap-8 max-w-4xl mx-auto">
+            <div className="grid grid-cols-3 grid-rows-3 gap-6 max-w-5xl mx-auto">
               {verificationImages.map((image) => (
                 <div
                   key={image.id}
