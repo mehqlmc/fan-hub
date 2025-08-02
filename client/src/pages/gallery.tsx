@@ -202,7 +202,7 @@ export default function Gallery() {
       {/* Gallery Content */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">Hottest Fans</h2>
+          <h2 className="text-2xl font-bold text-gray-900 mb-2">🔥 Hottest Fans 🔥</h2>
           <p className="text-gray-600">Satisfy your never ending 𝗙𝗔𝗡tasies....</p>
         </div>
 
