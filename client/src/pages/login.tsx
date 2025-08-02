@@ -47,7 +47,7 @@ export default function Login() {
           <div className="mx-auto h-16 w-16 of-gradient rounded-2xl flex items-center justify-center shadow-lg">
             <span className="text-white text-2xl font-bold">OF</span>
           </div>
-          <h2 className="mt-6 text-3xl font-bold text-gray-900">Welcome back</h2>
+          <h2 className="mt-6 text-3xl font-bold text-gray-900">ONLY 𝑭𝑨𝑵𝑺</h2>
           <p className="mt-2 text-sm text-gray-600">Sign in to your account</p>
         </div>
         
