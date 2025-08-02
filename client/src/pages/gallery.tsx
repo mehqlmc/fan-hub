@@ -14,6 +14,7 @@ const galleryItems = [
     id: 1,
     title: "THE 𝐁𝐄𝐀𝐂𝐇 FAN",
     category: "BEECHING ART",
+    price: "$69",
     image: fanImage1,
     alt: "The Beach Fan"
   },
@@ -21,6 +22,7 @@ const galleryItems = [
     id: 2,
     title: "TANNED DIVA",
     category: "PREMIUM COLLECTION",
+    price: "$96",
     image: fanImage2,
     alt: "Golden ceiling fan"
   },
@@ -28,6 +30,7 @@ const galleryItems = [
     id: 3,
     title: "𝗣𝗘𝗗𝗢FAN",
     category: "WARRANTY UPTO 18 YEARS",
+    price: "$16",
     image: fanImage3,
     alt: "White ceiling fan"
   },
@@ -35,6 +38,7 @@ const galleryItems = [
     id: 4,
     title: "THEKUMOOTIL USHA",
     category: "SIGNATURE SERIES",
+    price: "$5",
     image: fanImage4,
     alt: "Usha ceiling fan"
   },
@@ -42,6 +46,7 @@ const galleryItems = [
     id: 5,
     title: "karipoor SOFIA",
     category: "Biggest RUNWAY Any plane Has Seen",
+    price: "$220",
     image: fanImage5,
     alt: "Dark ceiling fan"
   },
@@ -49,6 +54,7 @@ const galleryItems = [
     id: 6,
     title: "DOWN TOWN",
     category: "EXTRA CHROMOSOME FOR SMOOTH ROTATION",
+    price: "XX$",
     image: fanImage6,
     alt: "Industrial style fan"
   },
@@ -56,6 +62,7 @@ const galleryItems = [
     id: 7,
     title: "WOOD FINISH",
     category: "Furnished by the 𝗛𝗔𝗥𝗗𝗘𝗦𝗧 wood OUT THERE!!!",
+    price: "$360",
     image: fanImage7,
     alt: "Wooden blade ceiling fan"
   },
@@ -63,6 +70,7 @@ const galleryItems = [
     id: 8,
     title: "DARK KNIGHT",
     category: "EXTRA 𝗣𝗥𝗢𝗧𝗘𝗖𝗧𝗜𝗢𝗡",
+    price: "$499",
     image: fanImage8,
     alt: "Wall mounted fan"
   },
@@ -70,6 +78,7 @@ const galleryItems = [
     id: 9,
     title: "TANNED DIVA",
     category: "PREMIUM COLLECTION",
+    price: "$96",
     image: fanImage2,
     alt: "Golden ceiling fan"
   },
@@ -77,6 +86,7 @@ const galleryItems = [
     id: 10,
     title: "𝗣𝗘𝗗𝗢FAN",
     category: "WARRANTY UPTO 18 YEARS",
+    price: "$16",
     image: fanImage3,
     alt: "White ceiling fan"
   },
@@ -84,6 +94,7 @@ const galleryItems = [
     id: 11,
     title: "THEKUMOOTIL USHA",
     category: "SIGNATURE SERIES",
+    price: "$5",
     image: fanImage4,
     alt: "Usha ceiling fan"
   },
@@ -91,6 +102,7 @@ const galleryItems = [
     id: 12,
     title: "karipoor SOFIA",
     category: "Biggest RUNWAY Any plane Has Seen",
+    price: "$220",
     image: fanImage5,
     alt: "Dark ceiling fan"
   },
@@ -98,6 +110,7 @@ const galleryItems = [
     id: 13,
     title: "DOWN TOWN",
     category: "EXTRA CHROMOSOME FOR SMOOTH ROTATION",
+    price: "XX$",
     image: fanImage6,
     alt: "Industrial style fan"
   },
@@ -105,6 +118,7 @@ const galleryItems = [
     id: 14,
     title: "WOOD FINISH",
     category: "Furnished by the 𝗛𝗔𝗥𝗗𝗘𝗦𝗧 wood OUT THERE!!!",
+    price: "$360",
     image: fanImage7,
     alt: "Wooden blade ceiling fan"
   },
@@ -112,6 +126,7 @@ const galleryItems = [
     id: 15,
     title: "DARK KNIGHT",
     category: "EXTRA 𝗣𝗥𝗢𝗧𝗘𝗖𝗧𝗜𝗢𝗡",
+    price: "$499",
     image: fanImage8,
     alt: "Wall mounted fan"
   },
@@ -119,6 +134,7 @@ const galleryItems = [
     id: 16,
     title: "THE 𝐁𝐄𝐀𝐂𝐇 FAN",
     category: "BEECHING ART",
+    price: "$69",
     image: fanImage1,
     alt: "The Beach Fan"
   },
@@ -126,6 +142,7 @@ const galleryItems = [
     id: 17,
     title: "TANNED DIVA",
     category: "PREMIUM COLLECTION",
+    price: "$96",
     image: fanImage2,
     alt: "Golden ceiling fan"
   },
@@ -133,6 +150,7 @@ const galleryItems = [
     id: 18,
     title: "𝗣𝗘𝗗𝗢FAN",
     category: "WARRANTY UPTO 18 YEARS",
+    price: "$16",
     image: fanImage3,
     alt: "White ceiling fan"
   }
@@ -205,6 +223,7 @@ export default function Gallery() {
               <div className="p-4">
                 <h3 className="font-semibold text-gray-900 text-sm">{item.title}</h3>
                 <p className="text-gray-600 text-xs mt-1">{item.category}</p>
+                <p className="text-blue-600 font-bold text-lg mt-2">{item.price}</p>
               </div>
             </div>
           ))}
