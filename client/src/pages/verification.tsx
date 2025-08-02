@@ -16,9 +16,6 @@ const verificationImages = [
   { id: 4, src: image4, alt: "Image 4" },
   { id: 5, src: image5, alt: "Image 5" },
   { id: 6, src: image6, alt: "Image 6" },
-  { id: 7, src: image1, alt: "Image 7" },
-  { id: 8, src: image2, alt: "Image 8" },
-  { id: 9, src: image3, alt: "Image 9" },
 ];
 
 export default function Verification() {
@@ -105,9 +102,9 @@ export default function Verification() {
         </div>
         
         <div className="bg-white rounded-2xl shadow-lg p-8">
-          {/* 16:9 aspect ratio container for 3x3 grid */}
+          {/* 16:9 aspect ratio container for 2x3 grid */}
           <div className="w-full aspect-video bg-gray-100 rounded-xl p-4">
-            <div className="grid grid-cols-3 gap-4 h-full">
+            <div className="grid grid-cols-3 grid-rows-2 gap-4 h-full">
               {verificationImages.map((image) => (
                 <div
                   key={image.id}
