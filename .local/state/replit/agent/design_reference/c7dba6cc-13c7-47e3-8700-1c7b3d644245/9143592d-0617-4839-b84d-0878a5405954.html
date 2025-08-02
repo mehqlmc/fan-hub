@@ -1,0 +1,558 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fan Gallery Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand-blue': '#3B82F6',
+                        'brand-light': '#E0F2FE',
+                        'brand-gray': '#F8FAFC',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-inter bg-gradient-to-br from-brand-light to-white min-h-screen">
+    
+    <!-- Login Page -->
+    <div id="loginPage" class="min-h-screen flex items-center justify-center p-4">
+        <div class="w-full max-w-md">
+            <!-- Logo/Brand Section -->
+            <div class="text-center mb-8">
+                <div class="w-16 h-16 bg-gradient-to-r from-brand-blue to-blue-600 rounded-full mx-auto mb-4 flex items-center justify-center">
+                    <span class="text-white text-2xl font-bold">FG</span>
+                </div>
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">Fan Gallery</h1>
+                <p class="text-gray-600">Sign in to your account</p>
+            </div>
+
+            <!-- Login Form Card -->
+            <div class="bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
+                <form id="loginForm" class="space-y-6">
+                    <!-- Email Field -->
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            required 
+                            class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-brand-blue focus:border-brand-blue outline-none transition-all duration-300 bg-gray-50 hover:bg-white"
+                            placeholder="Enter your email"
+                            data-mock="true"
+                        >
+                    </div>
+
+                    <!-- Password Field -->
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            required 
+                            class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-brand-blue focus:border-brand-blue outline-none transition-all duration-300 bg-gray-50 hover:bg-white"
+                            placeholder="Enter your password"
+                            data-mock="true"
+                        >
+                    </div>
+
+                    <!-- Remember Me & Forgot Password -->
+                    <div class="flex items-center justify-between">
+                        <label class="flex items-center">
+                            <input type="checkbox" class="w-4 h-4 text-brand-blue border-gray-300 rounded focus:ring-brand-blue">
+                            <span class="ml-2 text-sm text-gray-600">Remember me</span>
+                        </label>
+                        <a href="#" class="text-sm text-brand-blue hover:text-blue-700 transition-colors duration-300">Forgot password?</a>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button 
+                        type="submit" 
+                        class="w-full bg-gradient-to-r from-brand-blue to-blue-600 text-white py-3 px-4 rounded-xl font-medium hover:from-blue-600 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:ring-offset-2 transition-all duration-300 transform hover:scale-105 active:scale-95"
+                        data-event="click:handleLogin"
+                    >
+                        <span id="loginButtonText">Sign In</span>
+                        <span id="loginSpinner" class="hidden">
+                            <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white inline" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                            Signing in...
+                        </span>
+                    </button>
+                </form>
+
+                <!-- Divider -->
+                <div class="mt-6 mb-6">
+                    <div class="relative">
+                        <div class="absolute inset-0 flex items-center">
+                            <div class="w-full border-t border-gray-200"></div>
+                        </div>
+                        <div class="relative flex justify-center text-sm">
+                            <span class="px-4 bg-white text-gray-500">New to Fan Gallery?</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sign Up Link -->
+                <div class="text-center">
+                    <a href="#" class="text-brand-blue hover:text-blue-700 font-medium transition-colors duration-300">Create an account</a>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="text-center mt-8 text-sm text-gray-500">
+                <p>© 2024 Fan Gallery. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gallery Page -->
+    <div id="galleryPage" class="hidden min-h-screen bg-gradient-to-br from-brand-light to-white">
+        <!-- Header -->
+        <header class="bg-white/80 backdrop-blur-sm shadow-sm border-b border-gray-100 sticky top-0 z-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <!-- Logo -->
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 bg-gradient-to-r from-brand-blue to-blue-600 rounded-lg mr-3 flex items-center justify-center">
+                            <span class="text-white text-sm font-bold">FG</span>
+                        </div>
+                        <span class="text-xl font-bold text-gray-900">Fan Gallery</span>
+                    </div>
+
+                    <!-- Navigation -->
+                    <nav class="hidden md:flex space-x-8">
+                        <a href="#" class="text-brand-blue font-medium">Gallery</a>
+                        <a href="#" class="text-gray-600 hover:text-gray-900 transition-colors duration-300">Collections</a>
+                        <a href="#" class="text-gray-600 hover:text-gray-900 transition-colors duration-300">Artists</a>
+                    </nav>
+
+                    <!-- User Menu -->
+                    <div class="flex items-center space-x-4">
+                        <button class="p-2 text-gray-600 hover:text-gray-900 transition-colors duration-300">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                        </button>
+                        <button id="logoutBtn" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg transition-colors duration-300">
+                            Sign Out
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <!-- Page Header -->
+            <div class="text-center mb-12">
+                <h1 class="text-4xl font-bold text-gray-900 mb-4">Featured Art Gallery</h1>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">Discover stunning artwork and photography from talented creators around the world</p>
+            </div>
+
+            <!-- Filter/Sort Bar -->
+            <div class="flex flex-col sm:flex-row justify-between items-center mb-8 space-y-4 sm:space-y-0">
+                <div class="flex items-center space-x-4">
+                    <button class="bg-brand-blue text-white px-4 py-2 rounded-lg font-medium">All</button>
+                    <button class="bg-gray-100 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-200 transition-colors duration-300">Photography</button>
+                    <button class="bg-gray-100 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-200 transition-colors duration-300">Digital Art</button>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="text-gray-600">Sort by:</span>
+                    <select class="bg-white border border-gray-200 rounded-lg px-3 py-2 focus:ring-2 focus:ring-brand-blue focus:border-brand-blue outline-none">
+                        <option>Most Recent</option>
+                        <option>Most Popular</option>
+                        <option>Artist Name</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Gallery Grid -->
+            <!-- @MAP: galleryItems.map(item => ( -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-12">
+                
+                <!-- Gallery Item 1 -->
+                <div class="gallery-item group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-xl bg-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                        <!-- Modern abstract art painting with vibrant colors -->
+                        <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" alt="Modern abstract art" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" data-mock-image="true">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-4 left-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <h3 class="font-semibold">Abstract Dreams</h3>
+                            <p class="text-sm">Digital Art</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 2 -->
+                <div class="gallery-item group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-xl bg-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                        <!-- Black and white portrait photography -->
+                        <img src="https://pixabay.com/get/g4982482eb48d9aae70f204c007da984bed3a30a66fa2448d5956615ecf2b36c9822a5d0101cc20721b504f0ecf2bc7a24fec8408f4ba0f1a729bbc242371e9c2_1280.jpg" alt="Portrait photography" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" data-mock-image="true">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-4 left-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <h3 class="font-semibold">Timeless Portrait</h3>
+                            <p class="text-sm">Photography</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 3 -->
+                <div class="gallery-item group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-xl bg-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                        <!-- Contemporary art gallery interior -->
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" alt="Art gallery interior" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" data-mock-image="true">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-4 left-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <h3 class="font-semibold">Gallery Space</h3>
+                            <p class="text-sm">Architecture</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 4 -->
+                <div class="gallery-item group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-xl bg-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                        <!-- Colorful street art mural -->
+                        <img src="https://images.unsplash.com/photo-1547036967-23d11aacaee0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" alt="Street art mural" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" data-mock-image="true">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-4 left-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <h3 class="font-semibold">Urban Expression</h3>
+                            <p class="text-sm">Street Art</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 5 -->
+                <div class="gallery-item group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-xl bg-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                        <!-- Minimalist sculpture in clean white space -->
+                        <img src="https://images.unsplash.com/photo-1577083165633-14ebcdb0f658?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" alt="Modern sculpture" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" data-mock-image="true">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-4 left-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <h3 class="font-semibold">Minimal Form</h3>
+                            <p class="text-sm">Sculpture</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 6 -->
+                <div class="gallery-item group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-xl bg-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                        <!-- Nature photography with dramatic lighting -->
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" alt="Nature photography" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" data-mock-image="true">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-4 left-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <h3 class="font-semibold">Natural Beauty</h3>
+                            <p class="text-sm">Photography</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 7 -->
+                <div class="gallery-item group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-xl bg-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                        <!-- Contemporary painting with bold brushstrokes -->
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" alt="Contemporary painting" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" data-mock-image="true">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-4 left-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <h3 class="font-semibold">Bold Strokes</h3>
+                            <p class="text-sm">Painting</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 8 -->
+                <div class="gallery-item group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-xl bg-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                        <!-- Digital art with geometric patterns -->
+                        <img src="https://images.unsplash.com/photo-1549490349-8643362247b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" alt="Digital geometric art" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" data-mock-image="true">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-4 left-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <h3 class="font-semibold">Geometric Vision</h3>
+                            <p class="text-sm">Digital Art</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 9 -->
+                <div class="gallery-item group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-xl bg-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                        <!-- Fine art photography with soft lighting -->
+                        <img src="https://pixabay.com/get/g5344c2eca5944585b890429959afc2dfbfa6205bc8c64b222ba179e5693ecbd6ac1a035ccf99cdf9b8c9cde1c2338aca5d34522c90f505a7c50943b3ce6b6afd_1280.jpg" alt="Fine art photography" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" data-mock-image="true">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-4 left-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <h3 class="font-semibold">Soft Light</h3>
+                            <p class="text-sm">Photography</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 10 -->
+                <div class="gallery-item group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-xl bg-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                        <!-- Mixed media artwork with textures -->
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" alt="Mixed media art" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" data-mock-image="true">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-4 left-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <h3 class="font-semibold">Textured Dreams</h3>
+                            <p class="text-sm">Mixed Media</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 11 -->
+                <div class="gallery-item group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-xl bg-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                        <!-- Architectural photography with dramatic angles -->
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" alt="Architectural photography" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" data-mock-image="true">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-4 left-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <h3 class="font-semibold">Dynamic Lines</h3>
+                            <p class="text-sm">Architecture</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 12 -->
+                <div class="gallery-item group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-xl bg-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                        <!-- Abstract watercolor painting -->
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" alt="Watercolor painting" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" data-mock-image="true">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-4 left-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <h3 class="font-semibold">Fluid Motion</h3>
+                            <p class="text-sm">Watercolor</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 13 -->
+                <div class="gallery-item group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-xl bg-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                        <!-- Contemporary sculpture installation -->
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" alt="Sculpture installation" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" data-mock-image="true">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-4 left-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <h3 class="font-semibold">Installation Art</h3>
+                            <p class="text-sm">Sculpture</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 14 -->
+                <div class="gallery-item group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-xl bg-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                        <!-- Digital concept art with futuristic elements -->
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" alt="Digital concept art" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" data-mock-image="true">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-4 left-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <h3 class="font-semibold">Future Vision</h3>
+                            <p class="text-sm">Concept Art</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 15 -->
+                <div class="gallery-item group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-xl bg-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                        <!-- Classical painting reproduction -->
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" alt="Classical painting" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" data-mock-image="true">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-4 left-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <h3 class="font-semibold">Timeless Classic</h3>
+                            <p class="text-sm">Classical Art</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!-- @END_MAP )) -->
+
+            <!-- Load More Button -->
+            <div class="text-center">
+                <button class="bg-brand-blue hover:bg-blue-600 text-white px-8 py-3 rounded-xl font-medium transition-colors duration-300 transform hover:scale-105">
+                    Load More Artwork
+                </button>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-white border-t border-gray-200 mt-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div class="col-span-1 md:col-span-2">
+                        <div class="flex items-center mb-4">
+                            <div class="w-8 h-8 bg-gradient-to-r from-brand-blue to-blue-600 rounded-lg mr-3 flex items-center justify-center">
+                                <span class="text-white text-sm font-bold">FG</span>
+                            </div>
+                            <span class="text-xl font-bold text-gray-900">Fan Gallery</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Discover and collect amazing digital artwork from talented creators worldwide.</p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-gray-400 hover:text-brand-blue transition-colors duration-300">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M20 10c0-5.523-4.477-10-10-10S0 4.477 0 10c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V10h2.54V7.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V10h2.773l-.443 2.89h-2.33v6.988C16.343 19.128 20 14.991 20 10z" clip-rule="evenodd"></path>
+                                </svg>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-brand-blue transition-colors duration-300">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M6.29 18.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0020 3.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.073 4.073 0 01.8 7.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 010 16.407a11.616 11.616 0 006.29 1.84"></path>
+                                </svg>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-brand-blue transition-colors duration-300">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M12.017 0C18.04 0 20 1.96 20 7.983V12.017C20 18.04 18.04 20 12.017 20H7.983C1.96 20 0 18.04 0 12.017V7.983C0 1.96 1.96 0 7.983 0H12.017ZM10 5C7.239 5 5 7.239 5 10C5 12.761 7.239 15 10 15C12.761 15 15 12.761 15 10C15 7.239 12.761 5 10 5ZM10 13C8.343 13 7 11.657 7 10C7 8.343 8.343 7 10 7C11.657 7 13 8.343 13 10C13 11.657 11.657 13 10 13ZM15.5 3C14.672 3 14 3.672 14 4.5C14 5.328 14.672 6 15.5 6C16.328 6 17 5.328 17 4.5C17 3.672 16.328 3 15.5 3Z" clip-rule="evenodd"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-semibold text-gray-900 tracking-wider uppercase mb-4">Explore</h3>
+                        <ul class="space-y-3">
+                            <li><a href="#" class="text-gray-600 hover:text-brand-blue transition-colors duration-300">Gallery</a></li>
+                            <li><a href="#" class="text-gray-600 hover:text-brand-blue transition-colors duration-300">Artists</a></li>
+                            <li><a href="#" class="text-gray-600 hover:text-brand-blue transition-colors duration-300">Collections</a></li>
+                            <li><a href="#" class="text-gray-600 hover:text-brand-blue transition-colors duration-300">Categories</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-semibold text-gray-900 tracking-wider uppercase mb-4">Support</h3>
+                        <ul class="space-y-3">
+                            <li><a href="#" class="text-gray-600 hover:text-brand-blue transition-colors duration-300">Help Center</a></li>
+                            <li><a href="#" class="text-gray-600 hover:text-brand-blue transition-colors duration-300">Contact Us</a></li>
+                            <li><a href="#" class="text-gray-600 hover:text-brand-blue transition-colors duration-300">Privacy Policy</a></li>
+                            <li><a href="#" class="text-gray-600 hover:text-brand-blue transition-colors duration-300">Terms of Service</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="border-t border-gray-200 mt-8 pt-8 text-center">
+                    <p class="text-gray-500">&copy; 2024 Fan Gallery. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // TODO: Implement proper authentication, API calls, and state management
+        (function() {
+            'use strict';
+
+            // Page Elements
+            const loginPage = document.getElementById('loginPage');
+            const galleryPage = document.getElementById('galleryPage');
+            const loginForm = document.getElementById('loginForm');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const loginButtonText = document.getElementById('loginButtonText');
+            const loginSpinner = document.getElementById('loginSpinner');
+
+            // Login Form Handler
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Show loading state
+                loginButtonText.classList.add('hidden');
+                loginSpinner.classList.remove('hidden');
+                
+                // Simulate login delay
+                setTimeout(function() {
+                    // Hide login page and show gallery
+                    loginPage.classList.add('hidden');
+                    galleryPage.classList.remove('hidden');
+                    
+                    // Reset login button
+                    loginButtonText.classList.remove('hidden');
+                    loginSpinner.classList.add('hidden');
+                    
+                    // Scroll to top
+                    window.scrollTo(0, 0);
+                }, 1500);
+            });
+
+            // Logout Handler
+            logoutBtn.addEventListener('click', function() {
+                // Show login page and hide gallery
+                galleryPage.classList.add('hidden');
+                loginPage.classList.remove('hidden');
+                
+                // Clear form
+                loginForm.reset();
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            });
+
+            // Enhanced Gallery Item Interactions
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            
+            galleryItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // TODO: Implement lightbox or detailed view modal
+                    console.log('Gallery item clicked - implement detailed view');
+                });
+                
+                // Add keyboard navigation
+                item.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        this.click();
+                    }
+                });
+                
+                // Make items focusable for accessibility
+                item.setAttribute('tabindex', '0');
+            });
+
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Add intersection observer for scroll animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observe gallery items for scroll animations
+            galleryItems.forEach(item => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(20px)';
+                item.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(item);
+            });
+
+        })();
+    </script>
+</body>
+</html>

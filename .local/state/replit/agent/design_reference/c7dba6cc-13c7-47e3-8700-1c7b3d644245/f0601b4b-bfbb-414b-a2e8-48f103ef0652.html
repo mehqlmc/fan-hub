@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OF - Content Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'of-blue': '#3B82F6',
+                        'of-light-blue': '#60A5FA',
+                        'of-gray': '#6B7280',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-inter bg-gradient-to-br from-blue-50 to-white min-h-screen">
+
+    <!-- Login Page -->
+    <div id="loginPage" class="min-h-screen flex items-center justify-center p-4">
+        <div class="max-w-md w-full space-y-8">
+            <!-- Logo/Brand -->
+            <div class="text-center">
+                <div class="mx-auto h-16 w-16 bg-gradient-to-r from-of-blue to-of-light-blue rounded-full flex items-center justify-center mb-4">
+                    <span class="text-white text-2xl font-bold">OF</span>
+                </div>
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">Welcome Back</h1>
+                <p class="text-of-gray">Sign in to your account</p>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="mt-8 space-y-6 bg-white p-8 rounded-2xl shadow-xl border border-gray-100">
+                <div class="space-y-4">
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                        <input 
+                            id="email" 
+                            name="email" 
+                            type="email" 
+                            required 
+                            class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-of-blue focus:border-transparent transition-all duration-200 bg-gray-50 focus:bg-white"
+                            placeholder="Enter your email"
+                            data-mock="true"
+                        >
+                    </div>
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                        <input 
+                            id="password" 
+                            name="password" 
+                            type="password" 
+                            required 
+                            class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-of-blue focus:border-transparent transition-all duration-200 bg-gray-50 focus:bg-white"
+                            placeholder="Enter your password"
+                            data-mock="true"
+                        >
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <input 
+                            id="remember-me" 
+                            name="remember-me" 
+                            type="checkbox" 
+                            class="h-4 w-4 text-of-blue focus:ring-of-blue border-gray-300 rounded"
+                        >
+                        <label for="remember-me" class="ml-2 block text-sm text-gray-700">
+                            Remember me
+                        </label>
+                    </div>
+                    <div class="text-sm">
+                        <a href="#" class="text-of-blue hover:text-of-light-blue transition-colors">
+                            Forgot password?
+                        </a>
+                    </div>
+                </div>
+
+                <button 
+                    type="submit" 
+                    class="w-full bg-gradient-to-r from-of-blue to-of-light-blue text-white py-3 px-4 rounded-xl font-medium hover:from-blue-600 hover:to-blue-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-of-blue transform hover:scale-105 transition-all duration-200 shadow-lg"
+                    data-event="click:handleLogin"
+                >
+                    Sign In
+                </button>
+
+                <div class="text-center mt-4">
+                    <p class="text-sm text-gray-600">
+                        Don't have an account? 
+                        <a href="#" class="text-of-blue hover:text-of-light-blue font-medium transition-colors">
+                            Sign up
+                        </a>
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Gallery Page -->
+    <div id="galleryPage" class="hidden min-h-screen bg-gradient-to-br from-blue-50 to-white">
+        <!-- Header -->
+        <header class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <div class="flex items-center">
+                        <div class="h-10 w-10 bg-gradient-to-r from-of-blue to-of-light-blue rounded-full flex items-center justify-center">
+                            <span class="text-white text-lg font-bold">OF</span>
+                        </div>
+                        <span class="ml-3 text-xl font-bold text-gray-900">Gallery</span>
+                    </div>
+                    <nav class="hidden md:flex space-x-8">
+                        <a href="#" class="text-gray-700 hover:text-of-blue transition-colors font-medium">Home</a>
+                        <a href="#" class="text-gray-700 hover:text-of-blue transition-colors font-medium">Gallery</a>
+                        <a href="#" class="text-gray-700 hover:text-of-blue transition-colors font-medium">Profile</a>
+                    </nav>
+                    <div class="flex items-center space-x-4">
+                        <button class="text-gray-700 hover:text-of-blue transition-colors">
+                            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                        </button>
+                        <button 
+                            id="logoutBtn"
+                            class="bg-of-blue text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition-colors font-medium"
+                            data-event="click:handleLogout"
+                        >
+                            Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <div class="bg-gradient-to-r from-of-blue to-of-light-blue text-white py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl md:text-6xl font-bold mb-4">Art Gallery</h1>
+                <p class="text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto">
+                    Discover an exclusive collection of curated artwork and photography
+                </p>
+            </div>
+        </div>
+
+        <!-- Gallery Grid -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">Featured Collection</h2>
+                <p class="text-gray-600">A curated selection of modern art and photography</p>
+            </div>
+
+            <!-- @MAP: galleryItems.map(item => ( -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Modern abstract art piece with vibrant colors -->
+                <div class="gallery-item group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-2xl shadow-lg bg-white">
+                        <img 
+                            src="https://picsum.photos/400/500?random=1" 
+                            alt="Modern abstract artwork" 
+                            class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110"
+                            data-mock-image="true"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="absolute bottom-4 left-4 text-white">
+                                <h3 class="font-semibold" data-mock="true">Abstract Vision</h3>
+                                <p class="text-sm text-gray-300" data-mock="true">Digital Art</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contemporary portrait photography -->
+                <div class="gallery-item group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-2xl shadow-lg bg-white">
+                        <img 
+                            src="https://picsum.photos/400/500?random=2" 
+                            alt="Contemporary portrait" 
+                            class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110"
+                            data-mock-image="true"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="absolute bottom-4 left-4 text-white">
+                                <h3 class="font-semibold" data-mock="true">Portrait Study</h3>
+                                <p class="text-sm text-gray-300" data-mock="true">Photography</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Landscape photography with natural scenery -->
+                <div class="gallery-item group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-2xl shadow-lg bg-white">
+                        <img 
+                            src="https://picsum.photos/400/500?random=3" 
+                            alt="Landscape photography" 
+                            class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110"
+                            data-mock-image="true"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="absolute bottom-4 left-4 text-white">
+                                <h3 class="font-semibold" data-mock="true">Natural Beauty</h3>
+                                <p class="text-sm text-gray-300" data-mock="true">Landscape</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Minimalist geometric art -->
+                <div class="gallery-item group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-2xl shadow-lg bg-white">
+                        <img 
+                            src="https://picsum.photos/400/500?random=4" 
+                            alt="Geometric art" 
+                            class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110"
+                            data-mock-image="true"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="absolute bottom-4 left-4 text-white">
+                                <h3 class="font-semibold" data-mock="true">Geometric Forms</h3>
+                                <p class="text-sm text-gray-300" data-mock="true">Minimalist</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Street photography capturing urban life -->
+                <div class="gallery-item group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-2xl shadow-lg bg-white">
+                        <img 
+                            src="https://picsum.photos/400/500?random=5" 
+                            alt="Street photography" 
+                            class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110"
+                            data-mock-image="true"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="absolute bottom-4 left-4 text-white">
+                                <h3 class="font-semibold" data-mock="true">Urban Life</h3>
+                                <p class="text-sm text-gray-300" data-mock="true">Street Photo</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Color splash artistic photography -->
+                <div class="gallery-item group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-2xl shadow-lg bg-white">
+                        <img 
+                            src="https://picsum.photos/400/500?random=6" 
+                            alt="Color artistic photo" 
+                            class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110"
+                            data-mock-image="true"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="absolute bottom-4 left-4 text-white">
+                                <h3 class="font-semibold" data-mock="true">Color Splash</h3>
+                                <p class="text-sm text-gray-300" data-mock="true">Artistic</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Architecture photography -->
+                <div class="gallery-item group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-2xl shadow-lg bg-white">
+                        <img 
+                            src="https://picsum.photos/400/500?random=7" 
+                            alt="Architecture photography" 
+                            class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110"
+                            data-mock-image="true"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="absolute bottom-4 left-4 text-white">
+                                <h3 class="font-semibold" data-mock="true">Architecture</h3>
+                                <p class="text-sm text-gray-300" data-mock="true">Urban Design</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nature macro photography -->
+                <div class="gallery-item group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-2xl shadow-lg bg-white">
+                        <img 
+                            src="https://picsum.photos/400/500?random=8" 
+                            alt="Nature macro photo" 
+                            class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110"
+                            data-mock-image="true"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="absolute bottom-4 left-4 text-white">
+                                <h3 class="font-semibold" data-mock="true">Nature Macro</h3>
+                                <p class="text-sm text-gray-300" data-mock="true">Close-up</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Black and white artistic photography -->
+                <div class="gallery-item group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-2xl shadow-lg bg-white">
+                        <img 
+                            src="https://picsum.photos/400/500?random=9" 
+                            alt="Black and white art" 
+                            class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110"
+                            data-mock-image="true"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="absolute bottom-4 left-4 text-white">
+                                <h3 class="font-semibold" data-mock="true">Monochrome</h3>
+                                <p class="text-sm text-gray-300" data-mock="true">B&W Art</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Abstract texture art -->
+                <div class="gallery-item group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-2xl shadow-lg bg-white">
+                        <img 
+                            src="https://picsum.photos/400/500?random=10" 
+                            alt="Abstract texture" 
+                            class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110"
+                            data-mock-image="true"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="absolute bottom-4 left-4 text-white">
+                                <h3 class="font-semibold" data-mock="true">Texture Study</h3>
+                                <p class="text-sm text-gray-300" data-mock="true">Abstract</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contemporary sculpture photography -->
+                <div class="gallery-item group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-2xl shadow-lg bg-white">
+                        <img 
+                            src="https://picsum.photos/400/500?random=11" 
+                            alt="Sculpture photography" 
+                            class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110"
+                            data-mock-image="true"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="absolute bottom-4 left-4 text-white">
+                                <h3 class="font-semibold" data-mock="true">Sculpture</h3>
+                                <p class="text-sm text-gray-300" data-mock="true">3D Art</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Digital art composition -->
+                <div class="gallery-item group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-2xl shadow-lg bg-white">
+                        <img 
+                            src="https://picsum.photos/400/500?random=12" 
+                            alt="Digital composition" 
+                            class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110"
+                            data-mock-image="true"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="absolute bottom-4 left-4 text-white">
+                                <h3 class="font-semibold" data-mock="true">Digital Blend</h3>
+                                <p class="text-sm text-gray-300" data-mock="true">Composition</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fine art photography -->
+                <div class="gallery-item group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-2xl shadow-lg bg-white">
+                        <img 
+                            src="https://picsum.photos/400/500?random=13" 
+                            alt="Fine art photo" 
+                            class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110"
+                            data-mock-image="true"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="absolute bottom-4 left-4 text-white">
+                                <h3 class="font-semibold" data-mock="true">Fine Art</h3>
+                                <p class="text-sm text-gray-300" data-mock="true">Photography</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contemporary mixed media -->
+                <div class="gallery-item group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-2xl shadow-lg bg-white">
+                        <img 
+                            src="https://picsum.photos/400/500?random=14" 
+                            alt="Mixed media art" 
+                            class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110"
+                            data-mock-image="true"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="absolute bottom-4 left-4 text-white">
+                                <h3 class="font-semibold" data-mock="true">Mixed Media</h3>
+                                <p class="text-sm text-gray-300" data-mock="true">Contemporary</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Artistic light study -->
+                <div class="gallery-item group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-2xl shadow-lg bg-white">
+                        <img 
+                            src="https://picsum.photos/400/500?random=15" 
+                            alt="Light study art" 
+                            class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110"
+                            data-mock-image="true"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="absolute bottom-4 left-4 text-white">
+                                <h3 class="font-semibold" data-mock="true">Light Study</h3>
+                                <p class="text-sm text-gray-300" data-mock="true">Artistic</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_MAP )) -->
+
+            <!-- Load More Button -->
+            <div class="text-center mt-12">
+                <button class="bg-gradient-to-r from-of-blue to-of-light-blue text-white px-8 py-3 rounded-xl font-medium hover:from-blue-600 hover:to-blue-500 transition-all duration-200 transform hover:scale-105 shadow-lg">
+                    Load More Content
+                </button>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-gray-900 text-white py-12 mt-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div>
+                        <div class="flex items-center mb-4">
+                            <div class="h-10 w-10 bg-gradient-to-r from-of-blue to-of-light-blue rounded-full flex items-center justify-center">
+                                <span class="text-white text-lg font-bold">OF</span>
+                            </div>
+                            <span class="ml-3 text-xl font-bold">Gallery</span>
+                        </div>
+                        <p class="text-gray-400">Premium art and photography platform for creative professionals.</p>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold mb-4">Platform</h3>
+                        <ul class="space-y-2 text-gray-400">
+                            <li><a href="#" class="hover:text-white transition-colors">Home</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Gallery</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Artists</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Collections</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold mb-4">Support</h3>
+                        <ul class="space-y-2 text-gray-400">
+                            <li><a href="#" class="hover:text-white transition-colors">Help Center</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Contact</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Privacy</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Terms</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold mb-4">Connect</h3>
+                        <ul class="space-y-2 text-gray-400">
+                            <li><a href="#" class="hover:text-white transition-colors">Twitter</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Instagram</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Discord</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Newsletter</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                    <p>&copy; 2024 OF Gallery. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        (function() {
+            // TODO: Implement business logic, API calls, or state management
+            const loginForm = document.getElementById('loginForm');
+            const loginPage = document.getElementById('loginPage');
+            const galleryPage = document.getElementById('galleryPage');
+            const logoutBtn = document.getElementById('logoutBtn');
+
+            // Handle login form submission
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Show loading state
+                const submitButton = loginForm.querySelector('button[type="submit"]');
+                const originalText = submitButton.textContent;
+                submitButton.textContent = 'Signing In...';
+                submitButton.disabled = true;
+
+                // Simulate login process
+                setTimeout(() => {
+                    loginPage.classList.add('hidden');
+                    galleryPage.classList.remove('hidden');
+                    
+                    // Reset button state
+                    submitButton.textContent = originalText;
+                    submitButton.disabled = false;
+                }, 1500);
+            });
+
+            // Handle logout
+            logoutBtn.addEventListener('click', function() {
+                galleryPage.classList.add('hidden');
+                loginPage.classList.remove('hidden');
+                
+                // Reset form
+                loginForm.reset();
+            });
+
+            // Add smooth scroll behavior for mobile
+            document.documentElement.style.scrollBehavior = 'smooth';
+
+            // Gallery item click handlers
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('.gallery-item')) {
+                    // TODO: Implement modal or detailed view
+                    console.log('Gallery item clicked');
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

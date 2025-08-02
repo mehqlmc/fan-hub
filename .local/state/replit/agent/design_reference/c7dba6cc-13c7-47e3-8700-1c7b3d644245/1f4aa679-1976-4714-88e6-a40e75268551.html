@@ -1,0 +1,413 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OF - Fan Content Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand-blue': '#3B82F6',
+                        'brand-light': '#60A5FA',
+                        'brand-lighter': '#DBEAFE',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .page-transition {
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+        }
+        .page-hidden {
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+        }
+        .gallery-item {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        .loading-spinner {
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- LOGIN PAGE -->
+    <div id="loginPage" class="page-transition min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-md w-full space-y-8">
+            <div class="text-center">
+                <div class="mx-auto h-16 w-16 bg-gradient-to-br from-brand-blue to-brand-light rounded-2xl flex items-center justify-center shadow-lg">
+                    <span class="text-white text-2xl font-bold">OF</span>
+                </div>
+                <h2 class="mt-6 text-3xl font-bold text-gray-900">Welcome back</h2>
+                <p class="mt-2 text-sm text-gray-600">Sign in to your account</p>
+            </div>
+            
+            <form id="loginForm" class="mt-8 space-y-6">
+                <div class="space-y-4">
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email address</label>
+                        <input 
+                            id="email" 
+                            name="email" 
+                            type="email" 
+                            required 
+                            class="appearance-none relative block w-full px-4 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent transition duration-200"
+                            placeholder="Enter your email"
+                            data-mock="true"
+                        >
+                    </div>
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                        <input 
+                            id="password" 
+                            name="password" 
+                            type="password" 
+                            required 
+                            class="appearance-none relative block w-full px-4 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent transition duration-200"
+                            placeholder="Enter your password"
+                            data-mock="true"
+                        >
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <input 
+                            id="remember-me" 
+                            name="remember-me" 
+                            type="checkbox" 
+                            class="h-4 w-4 text-brand-blue focus:ring-brand-blue border-gray-300 rounded"
+                        >
+                        <label for="remember-me" class="ml-2 block text-sm text-gray-700">Remember me</label>
+                    </div>
+                    <div class="text-sm">
+                        <a href="#" class="font-medium text-brand-blue hover:text-brand-light transition duration-200">Forgot password?</a>
+                    </div>
+                </div>
+
+                <div>
+                    <button 
+                        type="submit" 
+                        class="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-xl text-white bg-gradient-to-r from-brand-blue to-brand-light hover:from-brand-light hover:to-brand-blue focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-blue transition duration-200 shadow-lg hover:shadow-xl"
+                        data-event="click:handleLogin"
+                    >
+                        <span id="loginButtonText">Sign in</span>
+                        <div id="loginSpinner" class="loading-spinner hidden ml-2 h-4 w-4 border-2 border-white border-t-transparent rounded-full"></div>
+                    </button>
+                </div>
+
+                <div class="text-center">
+                    <p class="text-sm text-gray-600">
+                        Don't have an account? 
+                        <a href="#" class="font-medium text-brand-blue hover:text-brand-light transition duration-200">Sign up</a>
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- VERIFICATION PAGE -->
+    <div id="verificationPage" class="page-transition page-hidden min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-md w-full space-y-8">
+            <div class="text-center">
+                <div class="mx-auto h-16 w-16 bg-gradient-to-br from-brand-blue to-brand-light rounded-2xl flex items-center justify-center shadow-lg">
+                    <span class="text-white text-2xl font-bold">OF</span>
+                </div>
+                <h2 class="mt-6 text-3xl font-bold text-gray-900">Age Verification</h2>
+                <p class="mt-2 text-sm text-gray-600">Please confirm you are 18 years or older</p>
+            </div>
+            
+            <div class="bg-white rounded-2xl shadow-lg p-8 space-y-6">
+                <div class="text-center">
+                    <div class="mx-auto h-20 w-20 bg-brand-lighter rounded-full flex items-center justify-center mb-4">
+                        <svg class="h-10 w-10 text-brand-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Content Verification Required</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        This platform contains adult content and requires users to be 18 years or older. 
+                        By continuing, you confirm that you meet this requirement and agree to our terms of service.
+                    </p>
+                </div>
+
+                <div class="space-y-4">
+                    <button 
+                        id="confirmAgeBtn"
+                        class="w-full py-3 px-4 bg-gradient-to-r from-brand-blue to-brand-light text-white font-medium rounded-xl hover:from-brand-light hover:to-brand-blue focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-blue transition duration-200 shadow-lg hover:shadow-xl"
+                        data-event="click:handleAgeConfirmation"
+                    >
+                        I am 18+ years old - Continue
+                    </button>
+                    <button 
+                        class="w-full py-3 px-4 bg-gray-100 text-gray-700 font-medium rounded-xl hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-300 transition duration-200"
+                        onclick="window.location.href='https://google.com'"
+                    >
+                        I am under 18 - Exit
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GALLERY PAGE -->
+    <div id="galleryPage" class="page-transition page-hidden min-h-screen bg-white">
+        <!-- Header -->
+        <header class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <div class="flex items-center">
+                        <div class="h-10 w-10 bg-gradient-to-br from-brand-blue to-brand-light rounded-xl flex items-center justify-center">
+                            <span class="text-white text-lg font-bold">OF</span>
+                        </div>
+                        <h1 class="ml-3 text-xl font-semibold text-gray-900">Gallery</h1>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4">
+                        <button class="p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition duration-200">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                        </button>
+                        <button class="p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition duration-200">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-5 5v-5zM4 19h6v-2H4v2zM16 3H4v2h12V3zM4 7h9v2H4V7zM4 11h9v2H4v-2z"></path>
+                            </svg>
+                        </button>
+                        <div class="h-8 w-8 bg-gradient-to-br from-brand-blue to-brand-light rounded-full"></div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Gallery Content -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-2">Featured Content</h2>
+                <p class="text-gray-600">Discover amazing art and photography from our creators</p>
+            </div>
+
+            <!-- @MAP: galleryItems.map(item => ( -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Art gallery image showcasing abstract modern painting with vibrant colors -->
+                <div class="gallery-item bg-white rounded-2xl shadow-md overflow-hidden cursor-pointer" data-mock="true">
+                    <div class="aspect-square overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Abstract modern art" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-gray-900 text-sm">Abstract Expressions</h3>
+                        <p class="text-gray-600 text-xs mt-1">Modern Art</p>
+                    </div>
+                </div>
+
+                <!-- Contemporary portrait photography with dramatic lighting -->
+                <div class="gallery-item bg-white rounded-2xl shadow-md overflow-hidden cursor-pointer" data-mock="true">
+                    <div class="aspect-square overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Portrait photography" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-gray-900 text-sm">Portrait Series</h3>
+                        <p class="text-gray-600 text-xs mt-1">Photography</p>
+                    </div>
+                </div>
+
+                <!-- Minimalist sculpture displayed in gallery setting -->
+                <div class="gallery-item bg-white rounded-2xl shadow-md overflow-hidden cursor-pointer" data-mock="true">
+                    <div class="aspect-square overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Modern sculpture" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-gray-900 text-sm">Sculptural Forms</h3>
+                        <p class="text-gray-600 text-xs mt-1">Sculpture</p>
+                    </div>
+                </div>
+
+                <!-- Digital art piece with geometric patterns and bright colors -->
+                <div class="gallery-item bg-white rounded-2xl shadow-md overflow-hidden cursor-pointer" data-mock="true">
+                    <div class="aspect-square overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1549490349-8643362247b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Digital art" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-gray-900 text-sm">Digital Dreams</h3>
+                        <p class="text-gray-600 text-xs mt-1">Digital Art</p>
+                    </div>
+                </div>
+
+                <!-- Nature photography showing beautiful landscape with mountains -->
+                <div class="gallery-item bg-white rounded-2xl shadow-md overflow-hidden cursor-pointer" data-mock="true">
+                    <div class="aspect-square overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Landscape photography" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-gray-900 text-sm">Mountain Vistas</h3>
+                        <p class="text-gray-600 text-xs mt-1">Landscape</p>
+                    </div>
+                </div>
+
+                <!-- Street art mural with vibrant urban aesthetic -->
+                <div class="gallery-item bg-white rounded-2xl shadow-md overflow-hidden cursor-pointer" data-mock="true">
+                    <div class="aspect-square overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Street art mural" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-gray-900 text-sm">Urban Canvas</h3>
+                        <p class="text-gray-600 text-xs mt-1">Street Art</p>
+                    </div>
+                </div>
+
+                <!-- Fine art painting with classical composition and rich colors -->
+                <div class="gallery-item bg-white rounded-2xl shadow-md overflow-hidden cursor-pointer" data-mock="true">
+                    <div class="aspect-square overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Classical painting" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-gray-900 text-sm">Classical Beauty</h3>
+                        <p class="text-gray-600 text-xs mt-1">Fine Art</p>
+                    </div>
+                </div>
+
+                <!-- Contemporary mixed media artwork with textures and layers -->
+                <div class="gallery-item bg-white rounded-2xl shadow-md overflow-hidden cursor-pointer" data-mock="true">
+                    <div class="aspect-square overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Mixed media art" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-gray-900 text-sm">Mixed Media</h3>
+                        <p class="text-gray-600 text-xs mt-1">Contemporary</p>
+                    </div>
+                </div>
+
+                <!-- Architectural photography showcasing modern building design -->
+                <div class="gallery-item bg-white rounded-2xl shadow-md overflow-hidden cursor-pointer" data-mock="true">
+                    <div class="aspect-square overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Architectural photography" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-gray-900 text-sm">Modern Lines</h3>
+                        <p class="text-gray-600 text-xs mt-1">Architecture</p>
+                    </div>
+                </div>
+
+                <!-- Fashion photography with artistic composition and styling -->
+                <div class="gallery-item bg-white rounded-2xl shadow-md overflow-hidden cursor-pointer" data-mock="true">
+                    <div class="aspect-square overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Fashion photography" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-gray-900 text-sm">Style Stories</h3>
+                        <p class="text-gray-600 text-xs mt-1">Fashion</p>
+                    </div>
+                </div>
+
+                <!-- Conceptual art installation with modern design elements -->
+                <div class="gallery-item bg-white rounded-2xl shadow-md overflow-hidden cursor-pointer" data-mock="true">
+                    <div class="aspect-square overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Art installation" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-gray-900 text-sm">Installation Art</h3>
+                        <p class="text-gray-600 text-xs mt-1">Conceptual</p>
+                    </div>
+                </div>
+
+                <!-- Macro photography capturing intricate natural details -->
+                <div class="gallery-item bg-white rounded-2xl shadow-md overflow-hidden cursor-pointer" data-mock="true">
+                    <div class="aspect-square overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Macro photography" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-gray-900 text-sm">Micro Worlds</h3>
+                        <p class="text-gray-600 text-xs mt-1">Macro</p>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_MAP )) -->
+        </main>
+    </div>
+
+    <script>
+        (function() {
+            // Page management
+            const pages = {
+                login: document.getElementById('loginPage'),
+                verification: document.getElementById('verificationPage'),
+                gallery: document.getElementById('galleryPage')
+            };
+
+            function showPage(pageName) {
+                Object.keys(pages).forEach(key => {
+                    if (key === pageName) {
+                        pages[key].classList.remove('page-hidden');
+                    } else {
+                        pages[key].classList.add('page-hidden');
+                    }
+                });
+            }
+
+            // Login form handling
+            const loginForm = document.getElementById('loginForm');
+            const loginButtonText = document.getElementById('loginButtonText');
+            const loginSpinner = document.getElementById('loginSpinner');
+
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Show loading state
+                loginButtonText.textContent = 'Signing in...';
+                loginSpinner.classList.remove('hidden');
+                
+                // TODO: Implement actual authentication logic here
+                // Simulate login process
+                setTimeout(() => {
+                    showPage('verification');
+                    loginButtonText.textContent = 'Sign in';
+                    loginSpinner.classList.add('hidden');
+                }, 1500);
+            });
+
+            // Age verification handling
+            const confirmAgeBtn = document.getElementById('confirmAgeBtn');
+            
+            confirmAgeBtn.addEventListener('click', function() {
+                // TODO: Implement age verification logic and user preferences
+                setTimeout(() => {
+                    showPage('gallery');
+                }, 300);
+            });
+
+            // Gallery interactions
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            
+            galleryItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // TODO: Implement modal or detailed view logic
+                    console.log('Gallery item clicked:', this);
+                });
+            });
+
+            // Initialize app
+            showPage('login');
+            
+            // @STATE: currentPage:string = 'login'
+            // @STATE: isAuthenticated:boolean = false
+            // @STATE: isAgeVerified:boolean = false
+        })();
+    </script>
+</body>
+</html>
